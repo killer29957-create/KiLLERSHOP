@@ -1,0 +1,103 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KiLLER SHOP</title>
+<style>
+body {margin:0; font-family:'Tahoma',sans-serif; background:#0b0b0b; color:#fff; direction:rtl;}
+header {background:#111; padding:20px; text-align:center; border-bottom:3px solid #7b2cbf;}
+header h1 {margin:0; color:#7b2cbf; font-size:28px;}
+header p {margin:5px 0 0; font-size:14px; color:#ccc;}
+form {max-width:450px; margin:40px auto; background:#2b2b2b; padding:20px; border-radius:12px;}
+.input-group {margin-bottom:15px;}
+input, select {width:100%; padding:10px; margin:5px 0; border:none; border-radius:8px;}
+button {background:#7b2cbf; color:#fff; font-weight:bold; cursor:pointer; padding:10px 20px; width:100%; border:none; border-radius:8px;}
+button:hover {background:#5a189a;}
+.cash-info {color:#0f0; font-size:14px; margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>KiLLER SHOP</h1>
+<p>المتجر الرسمي: MOHAMMED AH (KiLLER SHOP)</p>
+</header>
+
+<form onsubmit="return sendEmail();">
+    <div class="input-group">
+        <label>اختر الباقة:</label>
+        <select id="package" onchange="updatePrice()" required>
+            <option value="100 جوهرة" data-price="11500">100 جوهرة</option>
+            <option value="200 جوهرة" data-price="23000">200 جوهرة</option>
+            <option value="300 جوهرة" data-price="34500">300 جوهرة</option>
+            <option value="400 جوهرة" data-price="46000">400 جوهرة</option>
+            <option value="500 جوهرة" data-price="57500">500 جوهرة</option>
+            <option value="600 جوهرة" data-price="69000">600 جوهرة</option>
+            <option value="700 جوهرة" data-price="80500">700 جوهرة</option>
+            <option value="800 جوهرة" data-price="92000">800 جوهرة</option>
+            <option value="900 جوهرة" data-price="103500">900 جوهرة</option>
+            <option value="1000 جوهرة" data-price="115000">1000 جوهرة</option>
+            <option value="عضوية أسبوعية" data-price="25000">عضوية أسبوعية</option>
+            <option value="عضوية شهرية" data-price="125000">عضوية شهرية</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="playerID" placeholder="أدخل ID اللاعب" required>
+        <div class="cash-info">
+            رقم سيرياتيل كاش: 96617866<br>
+            السعر: <span id="price">11500</span> ل.س
+        </div>
+    </div>
+
+    <div class="input-group">
+        <input type="file" id="screenshot" accept="image/*" required>
+    </div>
+
+    <button type="submit">شراء</button>
+</form>
+
+<script>
+function updatePrice(){
+    const packageSelect = document.getElementById('package');
+    const price = packageSelect.options[packageSelect.selectedIndex].dataset.price;
+    document.getElementById('price').innerText = price;
+}
+
+function sendEmail(){
+    const packageName = document.getElementById('package').value;
+    const playerID = document.getElementById('playerID').value;
+    const fileInput = document.getElementById('screenshot');
+
+    if(!playerID){
+        alert("❌ الرجاء إدخال ID اللاعب!");
+        return false;
+    }
+    if(fileInput.files.length === 0){
+        alert("❌ الرجاء رفع صورة التحويل!");
+        return false;
+    }
+
+    const fileName = fileInput.files[0].name;
+    const subject = "طلب شراء من KiLLER SHOP";
+    const body = `أهلاً، أريد طلب باقة:%0D%0Aالباقة: ${packageName}%0D%0AID اللاعب: ${playerID}%0D%0Aرقم سيرياتيل كاش: 96617866%0D%0Aالسعر: ${document.getElementById('price').innerText} ل.س%0D%0Aتم رفع صورة: ${fileName}`;
+    
+    window.location.href = `mailto:killer29957@gmail.com?subject=${subject}&body=${body}`;
+    return false;
+}
+
+// تعيين السعر الأول عند تحميل الصفحة
+updatePrice();
+</script>
+
+<footer style="text-align:center; padding:20px; background:#111; color:#777; font-size:14px; border-top:3px solid #7b2cbf; margin-top:40px;">
+© 2025 MOHAMMED AH (KiLLER SHOP) - جميع الحقوق محفوظة
+</footer>
+
+</body>
+</html>
